@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nomfundo Mtiyane — 3D Portfolio</title>
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════════
+         LOADING SCREEN
+    ═══════════════════════════════════════════════ -->
+    <div id="loading-screen">
+      <div class="loading-inner">
+        <div class="loading-logo">NM</div>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loading-bar"></div>
+        </div>
+        <p class="loading-label" id="loading-label">Initialising world…</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         THREE.JS CANVAS
+    ═══════════════════════════════════════════════ -->
+    <div id="experience">
+      <canvas id="experience-canvas" class="experience-canvas"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         HUD — island label + back button
+    ═══════════════════════════════════════════════ -->
+    <div id="hud" class="hidden">
+      <button id="back-btn" class="hidden">
+        <span class="back-arrow">←</span> Back to World
+      </button>
+      <div id="island-label"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         HOVER TOOLTIP
+    ═══════════════════════════════════════════════ -->
+    <div id="tooltip" class="hidden"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         TRANSITION WIPE
+    ═══════════════════════════════════════════════ -->
+    <div id="transition-wipe"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         ABOUT MODAL  (Billboard)
+    ═══════════════════════════════════════════════ -->
+    <div id="modal-about" class="modal hidden">
+      <div class="modal-panel">
+        <button class="modal-close" data-modal="modal-about">✕</button>
+        <div class="modal-body">
+          <img src="/images/NomfundoMtiyane.jpeg" alt="Nomfundo Mtiyane" class="about-photo"/>
+          <div class="about-text">
+            <h2>Nomfundo Mtiyane</h2>
+            <p class="about-role">Full-Stack Developer &amp; Creative Technologist</p>
+            <p class="about-bio">
+              I build immersive digital experiences that sit at the intersection of
+              engineering and art. Passionate about Three.js, interactive systems,
+              and crafting worlds that feel alive.
+            </p>
+            <div class="about-links">
+              <a href="https://github.com/" target="_blank" class="pill-link">GitHub</a>
+              <a href="https://linkedin.com/" target="_blank" class="pill-link">LinkedIn</a>
+              <a href="mailto:hello@nomfundo.dev" class="pill-link">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         AI CHAT UI  (Robot)
+    ═══════════════════════════════════════════════ -->
+    <div id="modal-chat" class="modal hidden">
+      <div class="modal-panel chat-panel">
+        <button class="modal-close" data-modal="modal-chat">✕</button>
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <h3>Ask the Robot</h3>
+            <span class="chat-status">Online</span>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-bubble bot">
+            Hey! I'm Nomfundo's AI assistant. Ask me anything about her work,
+            skills, or how to get in touch.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Type a message…"
+            autocomplete="off"
+          />
+          <button id="chat-send">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         FOUNTAIN ICONS OVERLAY
+    ═══════════════════════════════════════════════ -->
+    <div id="fountain-overlay" class="modal hidden">
+      <div class="modal-panel fountain-panel">
+        <button class="modal-close" data-modal="fountain-overlay">✕</button>
+        <h2>Tech Stack</h2>
+        <div class="icon-orbit-grid" id="icon-orbit-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         PROJECT MODAL  (Projects Island)
+    ═══════════════════════════════════════════════ -->
+    <div id="modal-project" class="modal hidden">
+      <div class="modal-panel project-panel">
+        <button class="modal-close" data-modal="modal-project">✕</button>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         EXPERIENCE MODAL  (Experience Island rooms)
+    ═══════════════════════════════════════════════ -->
+    <div id="modal-experience" class="modal hidden">
+      <div class="modal-panel experience-panel">
+        <button class="modal-close" data-modal="modal-experience">✕</button>
+        <div id="experience-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         ACHIEVEMENT MODAL  (Picture Stage)
+    ═══════════════════════════════════════════════ -->
+    <div id="modal-achievement" class="modal hidden">
+      <div class="modal-panel achievement-panel">
+        <button class="modal-close" data-modal="modal-achievement">✕</button>
+        <div id="achievement-modal-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
